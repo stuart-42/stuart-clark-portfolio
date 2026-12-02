@@ -53,7 +53,7 @@ const SkillTag = ({ label }) => {
 
 const DetailsContext = createContext(false);
 
-const CollapsibleDetails = ({ children }) => {
+const CollapsibleDetails = ({ children }) => {                    
   const [open, setOpen] = useState(false);
   return (
     <DetailsContext.Provider value={open}>
@@ -178,12 +178,12 @@ export default function StuartClarkPortfolio() {
               </div>
 
               <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-[fadeIn_0.8s_ease-out] leading-tight text-slate-900">
-                ML Engineer for<br />
-                regulated, high-stakes domains
+                AI Engineer for<br />
+                regulated, high-stakes services
               </h1>
 
               <p className="text-xl md:text-2xl text-slate-700 mb-8 max-w-2xl animate-[fadeIn_1s_ease-out] leading-relaxed">
-                Production NLP + SHAP explainability + 14 years of compliance fluency. Built for RegTech.
+                Evaluation and reliability for language-model systems — where tested code carries the risk and a person approves the output. Backed by 18 years in health and safety and public health.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 items-start animate-[fadeIn_1.2s_ease-out]">
@@ -307,8 +307,8 @@ export default function StuartClarkPortfolio() {
               <div className="bg-slate-50 p-6 rounded-sm border border-slate-200">
                 <h3 className="font-semibold text-lg mb-2 text-slate-900">Currently Seeking</h3>
                 <p className="text-slate-700">
-                  ML Engineer roles in RegTech, risk-tech, insurtech, or AI governance — remote, UK-based.
-                  Domain expertise in regulated, high-stakes environments is my differentiator.
+                  AI engineer roles focused on evaluation and reliability in regulated and public services — remote.
+                  Years of investigating incidents and controlling risk in regulated settings is my differentiator.
                 </p>
               </div>
             </div>
@@ -322,8 +322,86 @@ export default function StuartClarkPortfolio() {
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900">Projects</h2>
             <p className="text-xl text-slate-700 max-w-3xl mx-auto">
-              Applied AI and NLP projects in occupational health and safety
+              Applied AI in regulated, public-facing settings
             </p>
+          </div>
+
+          {/* Apprenticeship Navigator */}
+          <div className="bg-white rounded-sm overflow-hidden border border-slate-200 mb-8">
+            <div className="p-6 space-y-6">
+              <div className="bg-slate-50 p-6 border-l-4 border-blue-600">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600 text-white text-xs font-mono tracking-wide mb-3">
+                  <Award size={14} />
+                  Latest Project · November 2026
+                </div>
+                <h3 className="text-2xl font-bold mb-2 text-slate-900">Apprenticeship Navigator</h3>
+                <p className="text-slate-700 leading-relaxed">
+                  How to put a language model into a regulated, public-facing service <strong>without letting it carry the risk</strong>.
+                  A careers adviser enters a young person's postcode; the service finds apprenticeships nearby, checks the journey
+                  to each one, and drafts an explanation that the adviser must approve before anyone relies on it.
+                </p>
+              </div>
+
+              <CollapsibleDetails>
+              <CollapsePanel>
+              <div className="grid md:grid-cols-2 gap-6 items-start">
+                <div>
+                  <h3 className="font-semibold text-lg mb-4 flex items-center gap-2 text-slate-900">
+                    <Code2 size={20} className="text-slate-700" />
+                    Technical Approach
+                  </h3>
+                  <ul className="space-y-2 text-slate-700">
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span><strong>LangGraph</strong> workflow with conditional routing on journey feasibility</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span><strong>PostgreSQL</strong> checkpointer: a paused run survives a restart</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span><strong>FastAPI</strong> service and command line sharing the same run functions</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>Public data services: Find an Apprenticeship, Office for National Statistics Postcode Directory, Transport for London</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span><strong>Gemini</strong> writes one paragraph; <strong>LangSmith</strong> traces the model call</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg mb-4 flex items-center gap-2 text-slate-900">
+                    <BarChart3 size={20} className="text-slate-700" />
+                    Risk Controls
+                  </h3>
+                  <ul className="space-y-2 text-slate-700">
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>Postcode removed before anything reaches the model, the database or the logs — verified by a byte-level search of the checkpoint tables</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>Model receives six allow-listed facts and nothing personal</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>Human approval pause: the adviser approves or rejects the model's text against the facts beside it</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>Facts produced by tested code, not the model; model failure falls back to fixed wording</span></li>
+                    <li className="flex items-start gap-2"><span className="text-slate-500 mt-1.5 text-xs">▸</span><span>73 unit tests, type checking and linting in continuous integration; written decision record</span></li>
+                  </ul>
+                </div>
+              </div>
+              </CollapsePanel>
+              </CollapsibleDetails>
+
+              <div className="border-t border-slate-200 pt-4">
+                <h3 className="font-semibold text-lg mb-4 text-slate-900">Project Resources</h3>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <a href="https://github.com/stuartclark-ml/apprentice-triage-app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200">
+                    <ExternalLink size={20} className="text-slate-700 flex-shrink-0" />
+                    <div>
+                      <div className="font-medium text-sm text-slate-900">GitHub Repository</div>
+                      <div className="text-xs text-slate-500 font-mono">Source and decision record</div>
+                    </div>
+                  </a>
+                  <a href="https://youtu.be/zuvmYRW1N7s" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-blue-600 text-white hover:bg-blue-700 transition-colors border border-blue-600">
+                    <Video size={20} className="flex-shrink-0" />
+                    <div>
+                      <div className="font-medium text-sm">Demo Video</div>
+                      <div className="text-xs text-blue-200 font-mono">Watch the walkthrough</div>
+                    </div>
+                  </a>
+                  <a href="https://smith.langchain.com/public/49980904-fa5b-49c1-b9c6-d7a459e00968/r/01a20ca8-c196-7e43-b312-db413349762b" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-200">
+                    <FileText size={20} className="text-slate-700 flex-shrink-0" />
+                    <div>
+                      <div className="font-medium text-sm text-slate-900">LangSmith Trace</div>
+                      <div className="text-xs text-slate-500 font-mono">Model call: six facts, no postcode</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="bg-white rounded-sm overflow-hidden border border-slate-200">
@@ -496,6 +574,7 @@ export default function StuartClarkPortfolio() {
                   A health and social care incident classification system combining fine-tuned BERT severity prediction
                   with <strong>Retrieval-Augmented Generation</strong> to map incidents to RIDDOR 2013 regulations and
                   HSG220 mitigation guidance — deployed on AWS ECS Fargate (since taken offline; see demo video).
+                  Now being evaluated against 50 labelled cases, with a written report due December 2026.
                 </p>
               </div>
 
@@ -762,6 +841,9 @@ export default function StuartClarkPortfolio() {
                     <SkillTag label="Gemini 2.5 Flash" />
                     <SkillTag label="RAG" />
                     <SkillTag label="Prompt Engineering" />
+                    <SkillTag label="LangGraph" />
+                    <SkillTag label="LangSmith" />
+                    <SkillTag label="Human-in-the-loop review" />
                   </div>
                 </div>
 
@@ -912,8 +994,8 @@ export default function StuartClarkPortfolio() {
                 <div className="absolute left-5 top-2 w-6 h-6 bg-slate-300 rounded-full border-4 border-white hidden md:block" />
                 <div className="bg-white p-6 border border-slate-200">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                    <h3 className="text-xl font-semibold text-slate-900">Senior Health and Safety Consultant</h3>
-                    <span className="text-sm text-slate-500 mt-1 sm:mt-0 font-mono">May 2011 – Mar 2019</span>
+                    <h3 className="text-xl font-semibold text-slate-900">Environmental Health Practitioner </h3>
+                    <span className="text-sm text-slate-500 mt-1 sm:mt-0 font-mono">May 2001 – Mar 2019</span>
                   </div>
                   <div className="text-slate-700 font-medium mb-2">NAVITAS / Local Government</div>
                   <p className="text-slate-700 mb-3">
@@ -1000,7 +1082,7 @@ export default function StuartClarkPortfolio() {
 
                 <div className="mt-6 pt-6 border-t border-slate-200">
                   <div className="text-sm text-slate-700 font-mono">
-                    <strong>Location:</strong> Remote / UK-based<br />
+                    <strong>Location:</strong> Remote (United Kingdom citizen; currently based abroad)<br />
                     <strong>Availability:</strong> Open to remote opportunities in the UK and internationally
                   </div>
                 </div>
@@ -1023,7 +1105,7 @@ export default function StuartClarkPortfolio() {
                 <ul className="space-y-3 text-slate-700">
                   <li className="flex items-start gap-3">
                     <span className="text-slate-500 mt-1 font-bold">•</span>
-                    <span><strong>ML Engineer</strong> — RegTech, risk-tech, insurtech, or AI governance · remote, UK-based</span>
+                    <span><strong>AI Engineer (evaluation and reliability)</strong> — regulated and public services · remote</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-slate-500 mt-1 font-bold">•</span>
